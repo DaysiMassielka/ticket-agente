@@ -4,6 +4,16 @@ Agente de triaje de incidencias de soporte: **clasifica un ticket, lo investiga 
 
 Es un ejercicio de portfolio. **Todos los datos son ficticios** (una plataforma de reservas inventada, "Reservas Demo").
 
+## Desarrollo asistido por Codex
+
+**Especificación.** Definí el prototipo como un flujo de triaje: clasificar el ticket, consultar datos mediante SQL de solo lectura y buscar runbooks para producir un borrador con evidencia. El escalado queda sujeto a aprobación humana. Los límites de consultas, pasos y evidencia se aplican en el código.
+
+**Guía al agente.** Construí el proyecto conversando con ChatGPT y trabajando directamente con Codex en los archivos. Guié ese trabajo con el alcance y los límites anteriores, y mantuve las decisiones de diseño y la revisión del resultado bajo mi responsabilidad.
+
+**Verificación.** Contrasté el comportamiento con `python evaluar.py` sobre 10 tickets sintéticos en modo `offline` y con `python -m pytest` (94 tests documentados). Las pruebas incluyen rechazos de SQL de escritura, una inyección de instrucciones simulada, el límite de pasos y la aprobación obligatoria antes de escalar. Esta verificación no cubre una ejecución del modo Claude contra la API real.
+
+
+
 ## Demo en línea
 
 **https://ticket-agente.onrender.com**
